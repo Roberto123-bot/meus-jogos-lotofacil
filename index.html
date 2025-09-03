@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lotofácil da Independência</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .card h2 {
+        color: #27ae60;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      .premio {
+        background: #fff6d6;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #d35400;
+        text-align: center;
+        font-size: 1.1rem;
+      }
+
+      .infos {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        background: #27ae60;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: #219150;
+      }
+
+      /* Responsivo */
+      @media (max-width: 600px) {
+        .card {
+          padding: 15px;
+        }
+        .card h2 {
+          font-size: 1.2rem;
+        }
+        .premio {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Card com informações -->
+    <div class="card">
+      <h2>Lotofácil Independência</h2>
+
+      <div class="premio">Prêmio estimado: R$ 230.000.000,00</div>
+
+      <div class="infos">
+        ° Data do sorteio: <b>06/09/2025</b> <br />
+        ° Total de cotas: <b>30</b> <br />
+        ° Valor para participar: <b>R$ 221,66</b>
+      </div>
+
+      <button class="btn">Adicionar cota</button>
+    </div>
+
+    <!-- Aqui fica o bloco dos jogos -->
+    <div class="card">
+      <h2>Meus Jogos Lotofácil</h2>
+      <textarea
+        id="lista"
+        readonly
+        style="width: 100%; height: 300px"
+      ></textarea>
+      <button class="btn" onclick="exportarTXT()">
+        📥 Baixar Jogos em TXT
+      </button>
+    </div>
+
+    <script>
+      // Carregar os jogos do arquivo txt
+      fetch("jogos.txt")
+        .then((res) => res.text())
+        .then((texto) => {
+          const jogos = texto
+            .split("\n")
+            .map((l) => l.trim())
+            .filter((l) => l);
+          document.getElementById("lista").value = jogos.join("\n");
+          window.jogos = jogos;
+        });
+
+      // Exportar TXT
+      function exportarTXT() {
+        const blob = new Blob([window.jogos.join("\n")], {
+          type: "text/plain",
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "meus_jogos.txt";
+        link.click();
+      }
+    </script>
+  </body>
+</html>
